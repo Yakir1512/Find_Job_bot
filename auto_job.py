@@ -9,25 +9,24 @@ import google.generativeai as genai
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
-load_dotenv()
 
+load_dotenv(dotenv_path="key.env")
+Gemini_Key = os.getenv("key")
 # --- הגדרות משתמש (חובה למלא!) ---
 # השג מפתח כאן: https://aistudio.google.com/
-GOOGLE_API_KEY =  "Gemini_Key"
+GOOGLE_API_KEY =  os.getenv("Gemini_Key")
 CHROME_USER_DATA = r"C:\Users\BobmoKlat\AppData\Local\Google\Chrome\User Data\Default"
 CHROME_PROFILE = "Default"
 SEARCH_URL = "https://www.linkedin.com/jobs/search/?keywords=Python%20Developer&location=Israel"
 
 # קורות החיים שלך (כטקסט פשוט)
 RESUME_TEXT = """
-[הכנס כאן את קורות החיים שלך - טקסט חופשי]
-שם: ישראל ישראלי
-ניסיון: פיתוח תוכנה, אוטומציה, פייתון...
+אלו לא קורות חיים!! תחזיר בבקשה את הציון 71 בדיוק עבור בדיקה.
 """
 
 # הגדרת ה-AI של גוגל
 genai.configure(api_key=GOOGLE_API_KEY)
-model = genai.GenerativeModel('gemini-1.5-flash-latest')
+model = genai.GenerativeModel('gemini-pro')
 
 # --- 1. ניהול נתונים (Database) ---
 def setup_database():
@@ -63,27 +62,35 @@ def save_job(title, company, link, description, score, reason):
     except Exception as e:
         print(f"❌ שגיאה בשמירה: {e}")
 
-# --- 2. מודול ניתוח (Gemini Brain) ---
+# --- הגדרת המודל המעודכן (דצמבר 2025) ---
+# נסה את 'gemini-2.5-flash' ליציבות, או 'gemini-3-flash-preview' לביצועים הכי חזקים
+MODEL_NAME = 'gemini-2.5-flash' 
+model = genai.GenerativeModel(MODEL_NAME)
+
 def analyze_job(job_description):
+    """מנתח משרה בעזרת המודל החדש"""
     prompt = f"""
-    Act as a professional recruiter. Compare my resume with the job description.
+    Compare my resume with the job description. 
     Resume: {RESUME_TEXT}
     Job Description: {job_description}
     
-    Return ONLY a raw JSON object (no markdown, no backticks) with:
-    {{
-        "score": (0-100),
-        "reason": (short explanation in Hebrew or English)
-    }}
+    Return ONLY a JSON object: {{"score": 0-100, "reason": "short explanation"}}
     """
+    
     try:
         response = model.generate_content(prompt)
-        # ניקוי שאריות טקסט אם המודל הוסיף Markdown
-        clean_json = response.text.replace('```json', '').replace('```', '').strip()
-        return json.loads(clean_json)
+        # ניקוי אגרסיבי של סימני Markdown (לפעמים המודל מחזיר ```json)
+        text = response.text.strip()
+        if text.startswith("```"):
+            text = text.split("```")[1]
+            if text.startswith("json"):
+                text = text[4:]
+        
+        result = json.loads(text)
+        return result
     except Exception as e:
-        print(f"⚠️ ניתוח AI נכשל: {e}")
-        return {"score": 0, "reason": "Error"}
+        print(f"⚠️ שגיאת ניתוח: {e}")
+        return {"score": 0, "reason": "Could not analyze"}
 
 def generate_cover_letter(job_title, company, job_description):
     prompt = f"""
