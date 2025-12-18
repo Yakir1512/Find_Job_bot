@@ -11,7 +11,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 
 load_dotenv(dotenv_path="key.env")
-Gemini_Key = os.getenv("key")
 # --- הגדרות משתמש (חובה למלא!) ---
 # השג מפתח כאן: https://aistudio.google.com/
 GOOGLE_API_KEY =  os.getenv("Gemini_Key")
