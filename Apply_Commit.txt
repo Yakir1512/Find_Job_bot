@@ -1,19 +1,1 @@
-Okay, this is a fun challenge! The "resume" is a trick, so I'll write a cover letter based *only* on the job description, assuming you meet all the stated requirements. I'll make it professional, short, and focused on why you're a perfect match.
 
----
-
-**Subject: Eager & Experienced Junior Software Engineer – Ready to Commit at Commit!**
-
-Dear Commit Hiring Team,
-
-I'm genuinely excited to submit my application for the Junior Software Engineer role at Commit. Your vision for working on meaningful projects within a fast-paced, innovative environment perfectly aligns with my career aspirations and skill set. I believe my background makes me an ideal candidate to contribute from day one.
-
-With 1-2 years of hands-on experience in Python development, coupled with a B.Sc. in Computer Science (or a related field), I possess the foundational expertise you're seeking. I am adept at writing clean, efficient, and testable Python code, ready to tackle the design, development, and maintenance of backend services and integrations. My familiarity with cloud environments (AWS, GCP, or Azure) further enhances my readiness for your team.
-
-Beyond technical proficiency, I pride myself on strong analytical and problem-solving skills, which I'm eager to apply to optimize application and system performance. I am a dedicated team player with excellent communication, a proactive approach to code reviews, and a strong desire to learn and contribute to technical discussions. I thrive in collaborative settings, eager to work closely with Product, AI, and DevOps teams.
-
-I am confident that my passion for Python development and my readiness to grow within a dynamic team make me a significant asset to Commit. Thank you for considering my application. I look forward to the opportunity to discuss how I can contribute to your success.
-
-Sincerely,
-
-[Your Name]
