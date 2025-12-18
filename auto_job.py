@@ -10,18 +10,40 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 
+import PyPDF2
+
+def get_resume_text_from_pdf(pdf_path):
+    """מחלצת טקסט מקובץ PDF של קורות חיים"""
+    try:
+        with open(pdf_path, 'rb') as file:
+            reader = PyPDF2.PdfReader(file)
+            text = ""
+            for page in reader.pages:
+                text += page.extract_text()
+            return text
+    except Exception as e:
+        print(f"❌ שגיאה בקריאת ה-PDF: {e}")
+        return ""
+    
 load_dotenv(dotenv_path="key.env")
 # --- הגדרות משתמש (חובה למלא!) ---
 # השג מפתח כאן: https://aistudio.google.com/
+RESUME_FILE_PATH = "my_resume.pdf"
 GOOGLE_API_KEY =  os.getenv("Gemini_Key")
 CHROME_USER_DATA = r"C:\Users\BobmoKlat\AppData\Local\Google\Chrome\User Data\Default"
 CHROME_PROFILE = "Default"
 SEARCH_URL = "https://www.linkedin.com/jobs/search/?keywords=Python%20Developer&location=Israel"
 
+
 # קורות החיים שלך (כטקסט פשוט)
-RESUME_TEXT = """
+RESUME_TEXT = """""
 אלו לא קורות חיים!! תחזיר בבקשה את הציון 71 בדיוק עבור בדיקה.
 """
+#מחלץ את הטקסט מהקוסץ PDF
+RESUME_TEXT ="פרופיל הגיט שלי  בקישור:https://github.com/Yakir1512 "+get_resume_text_from_pdf(RESUME_FILE_PATH)
+
+if not RESUME_TEXT:
+    print("⚠️ אזהרה: לא נמצא טקסט בקורות החיים! וודא שהנתיב תקין.")
 
 # הגדרת ה-AI של גוגל
 genai.configure(api_key=GOOGLE_API_KEY)
